@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini App</title>
+  <style>
+    body { font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1a1a2e; color: white; }
+    .box { text-align: center; background: #16213e; padding: 40px; border-radius: 12px; box-shadow: 0 0 20px rgba(0,200,255,0.2); }
+    button { margin-top: 20px; padding: 12px 28px; background: #0f3460; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #e94560; }
+    #result { margin-top: 20px; font-size: 20px; color: #00d4ff; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🐳 Mini Docker App</h2>
+    <p>Frontend container ghadi ytkel m3a Backend container</p>
+    <button onclick="fetchMsg()">Kellem Backend</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    async function fetchMsg() {
+      document.getElementById('result').innerText = '⏳ Kan tsena...';
+      try {
+        const res = await fetch('http://localhost:5000/api/message');
+        const data = await res.json();
+        document.getElementById('result').innerText = data.message;
+      } catch (e) {
+        document.getElementById('result').innerText = '❌ Backend mkhdam!';
+      }
+    }
+  </script>
+</body>
+</html>
